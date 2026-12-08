@@ -1,11 +1,3 @@
-//
-//Author: Nan Taiym, UIC, Spring 2021
-//
-//Project 5 part 2
-//
-//
-
-
 #include "pqueue.h"
 #include <iostream>
 #include <string>
