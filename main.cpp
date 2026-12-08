@@ -1,31 +1,32 @@
-#include "list.h"
 #include "pqueue.h"
+
 #include <iostream>
-#include <string>
-#include <fstream>
 
-using namespace std;
+int main() {
+    List queue;
+    pq_init(queue);
 
-int main()
-{
-    List L;
-    pq_init(L);
-    NodeData a = {10,2};
-    NodeData b = {5,2};
-    NodeData c = {45,29};
-    NodeData d = {30,1};
-    NodeData e = {7,5};
-    
-    pq_print(L);
-    pq_front(L);
-    pq_print(L);
-    
-    pq_nudge(L, 1);
-    
-    pq_enqueue(L, 10, 2);
-    pq_duplicate(L);
-    pq_print(L);
-    
-    pq_clear(L);
+    pq_enqueue(queue, 101, 10);
+    pq_enqueue(queue, 102, 5);
+    pq_enqueue(queue, 103, 15);
+
+    std::cout << "Queue after enqueue operations:" << std::endl;
+    pq_print(queue);
+    std::cout << "Front ID: " << pq_front(queue) << std::endl;
+
+    pq_nudge(queue, 103);
+    std::cout << "Queue after nudging ID 103 forward:" << std::endl;
+    pq_print(queue);
+
+    List duplicate = pq_duplicate(queue);
+    std::cout << "Copied queue:" << std::endl;
+    pq_print(duplicate);
+
+    pq_dequeue(queue);
+    std::cout << "Queue after dequeue:" << std::endl;
+    pq_print(queue);
+
+    pq_clear(queue);
+    pq_clear(duplicate);
     return 0;
 }
