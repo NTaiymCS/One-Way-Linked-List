@@ -1,0 +1,17 @@
+name: Build Linked List and Priority Queue
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile example
+        run: g++ -std=c++11 -Wall -Wextra -pedantic main.cpp list.cpp pqueue.cpp -o priority-queue-demo
+      - name: Run example
+        run: ./priority-queue-demo
